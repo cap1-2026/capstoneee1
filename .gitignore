@@ -1,0 +1,103 @@
+# PadFinder - Security .gitignore
+
+# ============================================
+# CRITICAL: Never commit these files!
+# ============================================
+
+# Configuration files with sensitive data
+config.php
+.env
+.env.local
+.env.production
+
+# Database dumps
+*.sql
+*.dump
+
+# Log files (may contain sensitive data)
+*.log
+error.log
+registration_log.txt
+debug.log
+
+# Security tracking files
+login_attempts.json
+rate_limit.json
+
+# Uploaded files (may contain personal data)
+uploads/
+uploads/**/*
+/Caps/uploads/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Composer
+/vendor/
+composer.lock
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.cache
+
+# Backup files
+*.bak
+*.backup
+*_backup
+*.old
+
+# SSL certificates and keys
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# PHP
+.phpunit.result.cache
+
+# ============================================
+# Development files
+# ============================================
+test*.php
+debug*.php
+playground*.php
+scratch*.php
+
+# ============================================
+# IMPORTANT SECURITY NOTES:
+# ============================================
+# 1. If you accidentally commit a sensitive file:
+#    - Use git filter-branch or BFG Repo-Cleaner to remove it from history
+#    - Change ALL credentials immediately
+#    - Rotate JWT secrets
+#
+# 2. Before deploying:
+#    - Review all committed files
+#    - Ensure no sensitive data in code
+#    - Use environment variables for production
+#
+# 3. Keep this file updated as project evolves
+# ============================================

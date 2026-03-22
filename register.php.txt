@@ -1,0 +1,22 @@
+<?php
+include "db.php";
+
+$data = json_decode(file_get_contents("php://input"));
+
+$name = $data->name;
+$email = $data->email;
+$password = $data->password;
+$role = $data->role;
+
+$hashed = password_hash($password, PASSWORD_DEFAULT);
+
+$sql = "INSERT INTO users (fullname,email,password,role)
+VALUES ('$name','$email','$hashed','$role')";
+
+if($conn->query($sql)){
+ echo json_encode(["status"=>"success"]);
+}else{
+ echo json_encode(["status"=>"error"]);
+}
+
+?>
